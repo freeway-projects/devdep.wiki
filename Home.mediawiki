@@ -277,5 +277,10 @@ Create new sites/default/local.settings.php with only the DB settings in it.
 
 == Deployment processes ==
 
+Follow points in the deployment workflow.
+
+<img src="https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&amp;h=720">
+
+
 
 
