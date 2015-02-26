@@ -1,25 +1,26 @@
 = devdep - Development and deployment environment for web applications. =
 
+== Overview ==
+
+This documents how to link various tools and services together to develop web applications in a developer friendly and flexible way.  It will also contain various sample scripts which can be used to carry out various processes.
+
+The devdep framework is designed to be as agnostic as possible with regards to the tools and services used.  In this set up section we are going to provide documentation for various services and tools - but this does not mean that other tools/services could not be used in their place.  For example, Git or Mercurial could be used as the Version Control System (VCS).
+
+In most of this documentation we will be generic about the process and services - then at various points we will give specific details using specific tools.  It is hoped that over time more documentation will be added to show how to use different tools and services.
+
+== Processes and dataflow ==
+
 
 
 
 <img src="https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720">
 
-[[https://github.com/user/repo/raw/master/your_folder/image.png]]
-
-
-
-[[Image:https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&h=720|frame|none|alt=Logo Title Text 1|caption alt text]]
-
-
-
-[[Image:https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&h=720|frame|none|alt=Logo Title Text 2|caption alt text]]
-
-== Overview ==
-
-This documents how to link various tools and services together to develop web applications in a developer friendly and flexible way.
+<img src="https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&amp;h=720">
 
 == Set up ==
+
+
+
 
 === Developer workstation ===
 
