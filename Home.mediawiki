@@ -253,4 +253,29 @@ Create new sites/default/local.settings.php with only the DB settings in it.
     'collation' => 'utf8_general_ci',
     );
 
+=== Build services for testing and QA ===
+
+=== Build services for deployment ===
+
+== Processes ==
+
+=== Set up live site ===
+
+=== Set up DB dumps ===
+
+=== Set up repo with existing files ===
+
+=== Initial fork and clone ===
+
+=== Set up devloper branch ===
+
+=== Working on dev branch ===
+
+=== Rebasing developer branch ===
+
+=== Create test build ===
+
+== Deployment processes ==
+
+
 
