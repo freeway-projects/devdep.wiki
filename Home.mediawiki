@@ -8,11 +8,19 @@ The devdep framework is designed to be as agnostic as possible with regards to t
 
 In most of this documentation we will be generic about the process and services - then at various points we will give specific details using specific tools.  It is hoped that over time more documentation will be added to show how to use different tools and services in detail.
 
+This framework has been developed whilst working with web applications based on Drupal is is hoped it should be suitable for any web app using a similar structure.
+
 == Processes and dataflow ==
 
 OK.  So where do we start?
 
-Web applications are generally websites which have databases behind them 
+Web applications are generally websites which have databases behind them - so, the website is a collection of files and the database is a big blob which the files interact with as a service.  Very often, the database will contain data and *settings for the application*.
+
+Hmmm...  This can make things difficult.  If there is a live version of the site then it could be constantly updated with data (articles, blog posts, comments etc) - and developers working on dev copies could be updating their database copy with application settings and additions (variable settings, new content types, tables needed by new modules etc).
+
+
+
+
 
 
 <img src="https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720">
