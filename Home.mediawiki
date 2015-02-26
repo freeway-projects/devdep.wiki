@@ -144,7 +144,113 @@ and adding:
     xdebug.remote_enable=1
     xdebug.remote_handler=dbgp
     xdebug.remote_host=192.168.33.1
-    ;xdebug.remote_connect_back=1 ; Use remote_host or remote_connect_back. With a local VM
-    remote_connect_back sho$
-    xdebug.remote_por
+    ;xdebug.remote_connect_back=1 ; Use remote_host or remote_connect_back. With a local VM remote_connect_back sho$
+    xdebug.remote_port=9000
+    xdebug.remote_autostart=0
+    xdebug.remote_log=/tmp/php5-xdebug.log
+
+Increase the memory used by MySql - use my-huge.cnf or similar.
+
+If using my-huge the line:
+
+    user = mysql 
+
+needs to be added to the file in the mysqld section - as it is in the original my.cnf.
+
+
+Set up the vhosts as necessary.
+
+The vhost file to use as a template is:
+
+    <VirtualHost *:80>
+
+    ServerName surreyacuksite.acquialucid1
+    ##    ServerAlias *.vhostname.serverfqdn
+    ServerAdmin m06512@surrey.ac.uk
+    
+    DocumentRoot /vagrant_data/surreyacuksite/docroot
+    
+    <Directory /vagrant_data/surreyacuksite/docroot>
+	AllowOverride all
+	Order allow,deny
+	Allow from all
+    </Directory>
+    
+    # Possible values include: debug, info, notice, warn, error, crit,
+    # alert, emerg.
+    LogLevel warn
+
+    # Make all scripts run as the specified user if Apache ITK is being used.
+    <IfModule mpm_itk_module>
+	AssignUserId username username
+    </IfModule>
+
+    # Limit PHP scripts to accessing only certain direectories.
+    # NB - This can be worked around with shell_exec etc but is a level of protection.
+    # php_admin_value open_basedir /vagrant_data/surreycuksite/docroot/:/usr/share/php/:/tmp
+
+    </VirtualHost>
+
+
+On the work stations the hosts file will need to be set up like:
+
+acquialucid1    192.168.33.10
+test1.acquialucid1      192.168.33.10
+
+    apt-get install mc git-core emacs
+ 
+ 
+NB - NB - NB    apt-get install drush
+
+Ap installs a (too) old version of drush - instead use commnds to at least get drush 5 installed
+
+
+    root@server1:~# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
+    root@server1:~# ln -s /usr/local/share/drush/drush /usr/local/bin/drush
+    root@server1:~# drush
+    root@server1:~# drush dl drush --destination=/usr/local/share
+
+
+To work with Github etc we need to generate keys and upload them.  Make sure you are the user 'vagrant'.
+
+$ ssh-keygen
+
+Choose DSA as this is slightly more seure than RSA.  No passphrase so that the commands can be scripted.
+
+Then upload the public key to Github.
+
+
+### Development scripts
+
+Scripts should be available on the Vagrant VM to enable development.
+
+#### Set up project script
+
+One script should pull down code, load DB, set up vhost, change settings.
+
+Download code from repo.
+
+    git clone
+
+Create DB and user.
+
+    mysqladmin -u root -p create surreyacuksite
+    mysql -u root -p --execute="GRANT ALL ON surreyacuksite.* TO 'surreyacuksite'@'localhost' IDENTIFIED BY 'uos3';" surreyacuksite
+
+
+Download DB and load it into the DB.
+
+Create new sites/default/local.settings.php with only the DB settings in it.
+
+    <?php
+
+    $databases['default']['default'] = array(
+    'driver' => 'mysql',
+    'database' => 'surreyacuksite',
+    'username' => 'surreyacuksite',
+    'password' => 'uos3',
+    'host' => 'localhost',
+    'collation' => 'utf8_general_ci',
+    );
+
 
