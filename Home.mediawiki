@@ -3,7 +3,7 @@
 = Project title: devdep =
 
 
-[[https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720]]
+<img src="https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720">
 
 [[https://github.com/user/repo/raw/master/your_folder/image.png]]
 
