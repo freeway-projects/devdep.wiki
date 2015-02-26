@@ -46,8 +46,25 @@ Deployment should be relatively straightforward.  Once test builds have been che
 
 == Set up ==
 
+We are going to work our way through the processes in the order in which they should probably be set up.  A different sequence may be used and various parts may be set up already.
 
+===  Set up live server ===
 
+The live server means where the web application will be deployed to - and is the location of the site files and the database.  There may be other parts to the live hosting such as caching (Varnish, Memcached etc) which need to be taken into consideration.
+
+For a good starting point there is a document which describes the initial setup and hardening of a Linux server here:
+
+https://github.com/freewayprojects/linux-server-initial-setup-guide
+
+Set up of a of the AMP part of the LAMP stack is described in a section of this document here:
+
+https://github.com/SSVC/pullpush/wiki/Setup-Guide#Install_LAMP_services
+
+It is then necessary to create regular database dumps and make them available for download (after authentication if necessary).  The database dumps could be on the live server or could be on another server - and long as they can be accessed via scripts.
+
+=== Repository ===
+
+A code repository should then be created for use by the project.  This could be set up from scratch on a server - but using a dedicated repository service such as Githib or Bitbucket is recommended to save time.  Developers will need to have accounts on the repository.
 
 === Developer workstation ===
 
@@ -59,60 +76,75 @@ A document explaining how to set up a developer PC is available at:
 
 https://github.com/freewayprojects/linux-pc-developer-setup-guide
 
-==== Vagrant ====
+This will carry out a general set up of the initial tools needed for developers.  Of course, developers will install further tools as required.
 
-The tool Vagrant should be installed - Vagrant config files and boxes will be made available in this repository. Vagrant works well with VirtualBox which should be installed as well - although other VM programs could be used.
+==== Setting up a local *AMP stack ====
 
-Apt-get install virtualbox build-essentials
+The developer machine will need to be able to run a web application locally.  The code will be edited locally and managed using a VCS such as Git.  Fresh copies of the live database should be loaded regularly and code changes will be pushed up to a shared repository.
+
+===== Vagrant =====
+
+Vagrant can be used to make the process of managing the local *AMP stack much easier. 
+
+Vagrant can usually be installed easily from a workstations package manager.  In this case Virtualbox will need to be installed as well as it provides the VM's which are managed by Vagrant.
+
+Vagrant config files and boxes will be made available in this repository - but generally Vagrant should be easy to set up from scratch.
+
+First - install Virtualbox with:
+
+    # apt-get install virtualbox build-essentials
 
 For Ubuntu it is necessary to install a plugin to make sure the guest additions are at matching versions. Details are at:
 
 <pre>http://kvz.io/blog/2013/01/16/vagrant-tip-keep-virtualbox-guest-additions-in-sync/
 https://github.com/dotless-de/vagrant-vbguest</pre>
+
 Install the plugin as the normal user on the PC - not as root - as it is the user account which will be using the plugin.
 
 Adding the boxes…
 
 Boxes are added with
 
-$ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box
+    $ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box
 
 Set the VM’s up in structure like ~/projects……/vagrant_machines/newmachine1/vm
 
 and create a folder called ~/projects……/vagrant_machines/newmachine1/data
 
-as this will be a folder where shared folders will be stored. And chmod 777 this directory.
+as this will be a folder where shared folders will be stored. Chmod 777 this directory.
 
-The server can be configured with a Vagrantfile which is in this repository.
+(At some point it should be possible to configure the new VM with a Vagrantfile which is in this repository).
 
-$ vagrant init
+Then initialise the VM and start it with:
 
-Then set up the vagrant file to match the one required - which should be in the repository.
+    $ vagrant init
+    $ vagrant up
 
-$ vagrant up
+Next are the tasks which need to be carried out on the VM. Later they can be automated by either an install script or creating a new box file with the packages already set up.  (It may also be possible to use the online tool  to help
 
-These are the tasks which need to be carried out on the server. Later on they will be automated by either an install script or creating a new box file with the packages already set up.
+    # apt-get update 
+    # apt-get dist-upgrade
+    # tasksel install lamp-server
+    # a2enmod rewrite
+    # apt-get install php5-intl php5-curl php5-gd php5-mcrypt php5-cli
+    # apt-get install php5-xdebug</pre>
+    # apache2ctl restart
 
-<pre>apt-get update and dist-upgrade all packages.
-
-# tasksel install lamp-server
-
-# a2enmod rewrite
-# apache2ctl restart
-
-apt-get install php5-intl php5-curl php5-gd php5-mcrypt php5-cli
-apt-get install php5-xdebug</pre>
 And carry out some basic set up by editing the file:
 
-<pre>/etc/php5/conf.d/xdebug.ini</pre>
+    /etc/php5/conf.d/xdebug.ini
+
 or
 
-<pre>/etc/php5/conf.d/20-xdebug.ini</pre>
+    /etc/php5/conf.d/20-xdebug.ini
+
 and adding:
 
-<pre>xdebug.default_enable=1
-xdebug.remote_enable=1
-xdebug.remote_handler=dbgp
-xdebug.remote_host=192.168.33.1
-;xdebug.remote_connect_back=1 ; Use remote_host or remote_connect_back. With a local VM remote_connect_back sho$
-xdebug.remote_por</pre>
+    xdebug.default_enable=1
+    xdebug.remote_enable=1
+    xdebug.remote_handler=dbgp
+    xdebug.remote_host=192.168.33.1
+    ;xdebug.remote_connect_back=1 ; Use remote_host or remote_connect_back. With a local VM
+    remote_connect_back sho$
+    xdebug.remote_por
+
