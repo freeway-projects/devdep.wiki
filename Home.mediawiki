@@ -1,0 +1,81 @@
+= Project name: Development and deployment environment for web applications. =
+
+= Project title: devdep =
+
+[[Image:https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&h=720|frame|none|alt=Logo Title Text 1|caption alt text]]
+
+[[Image:https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&h=720|frame|none|alt=Logo Title Text 2|caption alt text]]
+
+== Overview ==
+
+This documents how to link various tools and services together to develop web applications in a developer friendly and flexible way.
+
+== Set up ==
+
+=== Developer workstation ===
+
+The developer workstation should be a fairly powerful PC with plenty of RAM. It will need to run a Virtual Machine (VM) comfortably as well as IDE’s which may be fairly heavy on resources.
+
+==== Standard tools to install ====
+
+A document explaining how to set up a developer PC is available at:
+
+https://github.com/freewayprojects/linux-pc-developer-setup-guide
+
+==== Vagrant ====
+
+The tool Vagrant should be installed - Vagrant config files and boxes will be made available in this repository. Vagrant works well with VirtualBox which should be installed as well - although other VM programs could be used.
+
+Apt-get install virtualbox build-essentials
+
+For Ubuntu it is necessary to install a plugin to make sure the guest additions are at matching versions. Details are at:
+
+<pre>http://kvz.io/blog/2013/01/16/vagrant-tip-keep-virtualbox-guest-additions-in-sync/
+https://github.com/dotless-de/vagrant-vbguest</pre>
+Install the plugin as the normal user on the PC - not as root - as it is the user account which will be using the plugin.
+
+Adding the boxes…
+
+Boxes are added with
+
+$ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box
+
+Set the VM’s up in structure like ~/projects……/vagrant_machines/newmachine1/vm
+
+and create a folder called ~/projects……/vagrant_machines/newmachine1/data
+
+as this will be a folder where shared folders will be stored. And chmod 777 this directory.
+
+The server can be configured with a Vagrantfile which is in this repository.
+
+$ vagrant init
+
+Then set up the vagrant file to match the one required - which should be in the repository.
+
+$ vagrant up
+
+These are the tasks which need to be carried out on the server. Later on they will be automated by either an install script or creating a new box file with the packages already set up.
+
+<pre>apt-get update and dist-upgrade all packages.
+
+# tasksel install lamp-server
+
+# a2enmod rewrite
+# apache2ctl restart
+
+apt-get install php5-intl php5-curl php5-gd php5-mcrypt php5-cli
+apt-get install php5-xdebug</pre>
+And carry out some basic set up by editing the file:
+
+<pre>/etc/php5/conf.d/xdebug.ini</pre>
+or
+
+<pre>/etc/php5/conf.d/20-xdebug.ini</pre>
+and adding:
+
+<pre>xdebug.default_enable=1
+xdebug.remote_enable=1
+xdebug.remote_handler=dbgp
+xdebug.remote_host=192.168.33.1
+;xdebug.remote_connect_back=1 ; Use remote_host or remote_connect_back. With a local VM remote_connect_back sho$
+xdebug.remote_por</pre>
