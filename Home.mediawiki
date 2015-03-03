@@ -77,7 +77,7 @@ The developer workstation should be a fairly powerful PC with plenty of RAM. It 
 
 A document explaining how to set up a developer PC is available at:
 
-https://github.com/freewayprojects/linux-pc-developer-setup-guide
+    https://github.com/freewayprojects/linux-pc-developer-setup-guide
 
 This will carry out a general set up of the initial tools needed for developers.  Of course, developers will install further tools as required.
 
@@ -85,7 +85,7 @@ This will carry out a general set up of the initial tools needed for developers.
 
 The developer machine will need to be able to run a web application locally.  The code will be edited locally and managed using a VCS such as Git.  Fresh copies of the live database should be loaded regularly and code changes will be pushed up to a shared repository.
 
-**Vagrant**
+===== Vagrant =====
 
 Vagrant can be used to make the process of managing the local *AMP stack much easier. 
 
@@ -99,14 +99,12 @@ First - install Virtualbox with:
 
 For Ubuntu it is necessary to install a plugin to make sure the guest additions are at matching versions. Details are at:
 
-<pre>http://kvz.io/blog/2013/01/16/vagrant-tip-keep-virtualbox-guest-additions-in-sync/
-https://github.com/dotless-de/vagrant-vbguest</pre>
+    http://kvz.io/blog/2013/01/16/vagrant-tip-keep-virtualbox-guest-additions-in-sync/
+    https://github.com/dotless-de/vagrant-vbguest
 
 Install the plugin as the normal user on the PC - not as root - as it is the user account which will be using the plugin.
 
-Adding the boxes…
-
-Boxes are added with
+Boxes are added with:
 
     $ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box
 
@@ -118,9 +116,9 @@ and create a folder called
 
     ~/projects……/vagrant_machines/newmachine1/data
 
-as this will be a folder where shared folders will be stored. Chmod 777 this directory.
+as this will be a folder where shared folders will be stored.  Chmod 777 this directory.
 
-(It should be possible to configure the new VM with a Vagrantfile which can be stored in a repository).
+NB - It should be possible to configure the new VM with a Vagrantfile which can be stored in a repository.
 
 Then initialise the VM and start it with:
 
@@ -201,8 +199,8 @@ The vhost file to use as a template for Drupal sites is:
 
 On the work stations the hosts file will need to be set up like:
 
-vmname               192.168.33.10
-project1.vmname      192.168.33.10
+    vmname               192.168.33.10
+    project1.vmname      192.168.33.10
 
 And some basic dev tools should be installed with:
 
@@ -222,9 +220,9 @@ installs a (too) old version of drush - instead use the following commands to at
 
 To work with Github etc we need to generate keys and upload them.  Make sure you are the user 'vagrant'.
 
-$ ssh-keygen
+    $ ssh-keygen
 
-Choose DSA as this is slightly more seure than RSA.  No passphrase so that the commands can be scripted.
+Choose DSA as this is slightly more seure than RSA.  Do not set a passphrase so that the commands can be scripted.
 
 Then upload the public key to Github.
 
