@@ -16,7 +16,7 @@ OK.  So where do we start?
 
 Web applications are generally websites which have databases behind them - so, the website is a collection of files and the database is a big blob which the files interact with as a service.  Very often, the database will contain data and *settings for the application*.
 
-Hmmm...  This can make things difficult.  If there is a live version of the site then it could be constantly updated with data (articles, blog posts, comments etc) - and developers working on dev copies could be updating their database copy with application settings and additions (variable settings, new content types, tables needed by new modules etc).  We are going to assume that it is simply not possible to merge the two databases in any meaningful way.
+This can make things difficult.  If there is a live version of the site then it could be constantly updated with data (articles, blog posts, comments etc) - and developers working on dev copies could be updating their database copy with application settings and additions (variable settings, new content types, tables needed by new modules etc).  We are going to assume that it is simply not possible to merge the two databases in any meaningful way.
 
 So, website code files (css, templates, modules etc) can be updated via code repositories etc - but databases can not.
 
@@ -36,11 +36,13 @@ We can break the framework into two main parts; development and deployment.
 
 <img src="https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720">
 
-There are two main parts to development; setup and ongoing development work.  These will be described in more detail later in this document - but generally we are looking at setting up the site initially in it's live location, getting a developer copy of the code and database set up locally and then pushing work up to repositories where it triggers test builds.
+Once the main development framework has been built there are then two main parts to development; project setup and ongoing development work.  These will be described in more detail later in this document - but generally we are looking at setting up the site initially in it's live location, getting a developer copy of the code and database set up locally and then pushing work up to repositories where it triggers test builds.
 
 === Deployment ===
 
 <img src="https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&amp;h=720">
+
+This is deployment of web application changes and enhancements which have been implemented by developers.
 
 Deployment should be relatively straightforward.  Once test builds have been checked then the new code is merged into live code via a 'pull' request and a build process is triggered to push the changes into the live website.
 
@@ -107,20 +109,24 @@ Boxes are added with
 
     $ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box
 
-Set the VM’s up in structure like ~/projects……/vagrant_machines/newmachine1/vm
+Set the VM’s up in structure like 
 
-and create a folder called ~/projects……/vagrant_machines/newmachine1/data
+    ~/projects……/vagrant_machines/newmachine1/vm
+
+and create a folder called 
+
+    ~/projects……/vagrant_machines/newmachine1/data
 
 as this will be a folder where shared folders will be stored. Chmod 777 this directory.
 
-(At some point it should be possible to configure the new VM with a Vagrantfile which is in this repository).
+(It should be possible to configure the new VM with a Vagrantfile which can be stored in a repository).
 
 Then initialise the VM and start it with:
 
     $ vagrant init
     $ vagrant up
 
-Next are the tasks which need to be carried out on the VM. Later they can be automated by either an install script or creating a new box file with the packages already set up.  (It may also be possible to use the online tool  to help
+Next are the tasks which need to be carried out on the VM. Later they can be automated by either an install script or creating a new box file with the packages already set up.  (It may also be possible to use the online tool https://puphpet.com/ to help).
 
     # apt-get update 
     # apt-get dist-upgrade
@@ -140,6 +146,8 @@ or
 
 and adding:
 
+Todo - needs checking and correcting.
+
     xdebug.default_enable=1
     xdebug.remote_enable=1
     xdebug.remote_handler=dbgp
@@ -157,10 +165,9 @@ If using my-huge the line:
 
 needs to be added to the file in the mysqld section - as it is in the original my.cnf.
 
-
 Set up the vhosts as necessary.
 
-The vhost file to use as a template is:
+The vhost file to use as a template for Drupal sites is:
 
     <VirtualHost *:80>
 
@@ -191,19 +198,20 @@ The vhost file to use as a template is:
 
     </VirtualHost>
 
-
 On the work stations the hosts file will need to be set up like:
 
-acquialucid1    192.168.33.10
-test1.acquialucid1      192.168.33.10
+vmname               192.168.33.10
+project1.vmname      192.168.33.10
+
+And some basic dev tools should be installed with:
 
     apt-get install mc git-core emacs
- 
- 
-NB - NB - NB    apt-get install drush
 
-Apt installs a (too) old version of drush - instead use the following commands to at least get drush 5 installed
+Please note - Installing Drush with 
 
+    # apt-get install drush
+
+installs a (too) old version of drush - instead use the following commands to at least get drush 5 installed:
 
     root@server1:~# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
     root@server1:~# ln -s /usr/local/share/drush/drush /usr/local/bin/drush
@@ -219,11 +227,11 @@ Choose DSA as this is slightly more seure than RSA.  No passphrase so that the c
 
 Then upload the public key to Github.
 
-### Development scripts
+=== Development scripts ===
 
-Scripts should be available on the Vagrant VM to enable development.
+Scripts should be available on the Vagrant VM to enable development.  There are two main scripts used by devdep - one to set up a new project on the developer VM and another to download and load a new copy of the live database.
 
-#### Set up project script
+==== Set up project script ====
 
 One script should pull down code, load DB, set up vhost, change settings.
 
@@ -251,6 +259,9 @@ Create new sites/default/local.settings.php with only the DB settings in it.
     'host' => 'localhost',
     'collation' => 'utf8_general_ci',
     );
+
+==== Set up project script ====
+
 
 === Build services for testing and QA ===
 
@@ -307,6 +318,5 @@ The initial site should imported into a code repository which will act as a comm
 Follow points in the deployment workflow.
 
 <img src="https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&amp;h=720">
-
 
 
