@@ -1,4 +1,5 @@
-= devdep - Development and deployment environment for web applications. =
+= Project: devdep =
+= Title: Development and deployment environment for web applications. =
 
 == Overview ==
 
