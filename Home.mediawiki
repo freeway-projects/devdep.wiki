@@ -55,6 +55,7 @@ We are going to work our way through the processes in the order in which they sh
 
 The live server means where the web application will be deployed to - and is the location of the site files and the database.  There may be other parts to the live hosting such as caching (Varnish, Memcached etc) which need to be taken into consideration.
 
+
 For a good starting point there is a document which describes the initial setup and hardening of a Linux server here:
 
 https://github.com/freewayprojects/linux-server-initial-setup-guide
