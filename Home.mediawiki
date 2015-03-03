@@ -38,7 +38,7 @@ We can break the framework into two main parts; development and deployment.
 <img src="https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720" />
 
 Once the main development framework has been built there are then two main parts to development; project setup and ongoing development work.
-<br /><br />
+
 These will be described in more detail later in this document - but generally we are looking at setting up the site initially in it's live location, getting a developer copy of the code and database set up locally and then pushing work up to repositories where it triggers test builds.
 
 === Deployment ===
@@ -61,9 +61,6 @@ The live server means where the web application will be deployed to - and is the
 For a good starting point there is a document which describes the initial setup and hardening of a Linux server here:
 
 https://github.com/freewayprojects/linux-server-initial-setup-guide
-
-
-
 
 Set up of a of the AMP part of the LAMP stack is described in a section of this document here:
 
