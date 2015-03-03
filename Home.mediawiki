@@ -280,24 +280,33 @@ Obviously, to maintain security and accountability the backups should only be ac
 
 === Set up repo with existing files ===
 
-
+The initial site should imported into a code repository which will act as a common code repository for all the developers.  Using a code repository service such as Github or Bitbucket will provide many of the tools which will be used in the development process.  It is possible to set up these services on a server from scratch but it is recommended to use a repository service as this would save a great deal of time.
 
 === Initial fork and clone ===
 
-=== Set up devloper branch ===
+<img src="https://docs.google.com/drawings/d/1E7qASbqna5O6S7OGrQ_7ujeHTAG5jsxr9FG-pDeEqkk/pub?w=960&amp;h=720">
+
+=== Set up developer branch ===
+
+<img src="https://docs.google.com/drawings/d/11yZwhT2c-a28p9B-TP-H2Fal18Iv4rPFRFz45WqYrzc/pub?w=960&amp;h=720">
 
 === Working on dev branch ===
 
+<img src="https://docs.google.com/drawings/d/1pI4xjKmI4JGg0f-rLSum4hX249MucOKTnleutXviZLE/pub?w=960&amp;h=720">
+
 === Rebasing developer branch ===
 
+<img src="https://docs.google.com/drawings/d/1s12mE6UfW3QyclenNc24hEam66Oi0Y5o9tBO84KNlfs/pub?w=960&amp;h=720">
+
 === Create test build ===
+
+<img src="https://docs.google.com/drawings/d/19IYQchEvRFXMqVnFqYpsPI6hC6bUf4oLlFEHUnL6ZDc/pub?w=960&amp;h=720">
 
 == Deployment processes ==
 
 Follow points in the deployment workflow.
 
 <img src="https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&amp;h=720">
-
 
 
 
