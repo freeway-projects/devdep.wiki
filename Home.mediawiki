@@ -173,9 +173,9 @@ The vhost file to use as a template for Drupal sites is:
     DocumentRoot /vagrant_data/surreyacuksite/docroot
     
     <Directory /vagrant_data/surreyacuksite/docroot>
-	AllowOverride all
-	Order allow,deny
-	Allow from all
+        AllowOverride all
+        Order allow,deny
+        Allow from all
     </Directory>
     
     # Possible values include: debug, info, notice, warn, error, crit,
