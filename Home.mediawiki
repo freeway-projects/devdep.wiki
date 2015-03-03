@@ -260,12 +260,35 @@ Create new sites/default/local.settings.php with only the DB settings in it.
     'collation' => 'utf8_general_ci',
     );
 
-==== Set up project script ====
+==== Reload database script ====
 
+This script will automate the process of downloading the latest copy of the live database and loading it into the developer's VM's project database.  It will then run commands to carry out configuring the database to be used for development by turning off caching, enabling development modules etc.  Finally it will run any database updates which have been put into code by the developer.  In Drupal this is carried out using a module .install file, calling the hook_update_N() function and reverting any features as required.
 
 === Build services for testing and QA ===
 
+When a developer pushes a development branch up to the developer's fork of the codebase this should trigger a test and QA build of the application.  This will mean that all tests which are part of the application will run and a report of the results generated.  It will also create a build of the application which will be available for QA purposes.  
+
+The link to this build can be sent to stakeholders for review and testing.  This is an important part of the development process as the stakeholder will have opportunity to steer and correct the changes being implemented before the changes are merged into the main application.
+
+Some of the main providers of these build and test services are:
+
+    https://circleci.com/
+    https://travis-ci.com/
+    https://codeship.com/
+
+It is possible to build a build/test/QA server from scratch - and this may have some advantages in terms of cost and the number of QA builds which can be made.  There is a build server service called Jenkins which can be used for this purpose but it is not recommended due to the high maintenance requirements for Jenkins.
+
+It may be best to use a build service for testing purposes and to set up a QA server from scratch.  This would allow for unlimited QA builds which would be useful for large teams.  A project which explains how to set up a QA server is available at:
+
+    https://github.com/ucas/drupal-uat-server
+
+It should be possible to extend this project to run all tests as well.
+
 === Build services for deployment ===
+
+Similarly, the test and QA build services can be used for deployment.  Once the development branch has passed all tests and the stakeholder has passed the changes the development branch can be merged into the main code via a pull request.  When the merge has been made it can trigger and test run and then deploy the code into a staging server or even directly to the live server.
+
+The idea is to make deployment to live as seamless as possible so that development can be carried out continuously and deployment can be carried out regularly.
 
 == Web application development processes ==
 
@@ -318,5 +341,4 @@ The initial site should imported into a code repository which will act as a comm
 Follow points in the deployment workflow.
 
 <img src="https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&amp;h=720">
-
 
