@@ -370,3 +370,9 @@ Once the developer has made the final push to the development branch on the deve
 When a successful merge is carried out then the build service will carry out a merge into the live code and run a build on the live website.  The build should carry out any database changes which have been put into code by the developer.  It may be that the developer carrying out the merge may want to advise content editors that a deployment is about to be carried out and to save any work they might be working on.
 
 Once the merge to live has been completed some further tests and checks can be carried out to ensure the required changes/enhancements are in place.
+
+== Conclusion ==
+
+Development of web applications which use databases for data and configuration can be difficult.  As soon as there is more than one developer on the project there are extra issues to consider - and as soon as the site is live there are further issues as well.
+
+The devedep project provides a way for multiple developers to be able to work on a web application simultaneously - even after the site has gone live.
