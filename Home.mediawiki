@@ -1,5 +1,5 @@
 = Project: devdep =
-== Title: Development and deployment environment for web applications. ==
+= Title: Development and deployment environment for web applications. =
 
 == Overview ==
 
