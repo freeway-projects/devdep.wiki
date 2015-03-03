@@ -154,13 +154,6 @@ and adding:
 Todo - needs checking and correcting.
 
     xdebug.default_enable=1
-    xdebug.remote_enable=1
-    xdebug.remote_handler=dbgp
-    xdebug.remote_host=192.168.33.1
-    ;xdebug.remote_connect_back=1 ; Use remote_host or remote_connect_back. With a local VM remote_connect_back sho$
-    xdebug.remote_port=9000
-    xdebug.remote_autostart=0
-    xdebug.remote_log=/tmp/php5-xdebug.log
 
 Increase the memory used by MySql - use my-huge.cnf or similar.
 
@@ -174,6 +167,7 @@ Set up the vhosts as necessary.
 
 The vhost file to use as a template for Drupal sites is:
 
+<pre>
     <VirtualHost *:80>
 
     ServerName surreyacuksite.acquialucid1
@@ -202,6 +196,7 @@ The vhost file to use as a template for Drupal sites is:
     # php_admin_value open_basedir /vagrant_data/surreycuksite/docroot/:/usr/share/php/:/tmp
 
     </VirtualHost>
+</pre>
 
 On the work stations the hosts file will need to be set up like:
 
@@ -222,7 +217,6 @@ installs a (too) old version of drush - instead use the following commands to at
     root@server1:~# ln -s /usr/local/share/drush/drush /usr/local/bin/drush
     root@server1:~# drush
     root@server1:~# drush dl drush --destination=/usr/local/share
-
 
 To work with Github etc we need to generate keys and upload them.  Make sure you are the user 'vagrant'.
 
