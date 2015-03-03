@@ -242,7 +242,7 @@ Download code from repo.
 Create DB and user.
 
     mysqladmin -u root -p create surreyacuksite
-    mysql -u root -p --execute="GRANT ALL ON surreyacuksite.* TO 'surreyacuksite'@'localhost' IDENTIFIED BY 'uos3';" surreyacuksite
+    mysql -u root -p --execute="GRANT ALL ON project1.* TO 'project1'@'localhost' IDENTIFIED BY 'password';" project1
 
 
 Download DB and load it into the DB.
@@ -253,9 +253,9 @@ Create new sites/default/local.settings.php with only the DB settings in it.
 
     $databases['default']['default'] = array(
     'driver' => 'mysql',
-    'database' => 'surreyacuksite',
-    'username' => 'surreyacuksite',
-    'password' => 'uos3',
+    'database' => 'project1',
+    'username' => 'project1',
+    'password' => 'password',
     'host' => 'localhost',
     'collation' => 'utf8_general_ci',
     );
@@ -320,17 +320,32 @@ The initial site should imported into a code repository which will act as a comm
 
 <img src="https://docs.google.com/drawings/d/1E7qASbqna5O6S7OGrQ_7ujeHTAG5jsxr9FG-pDeEqkk/pub?w=960&amp;h=720">
 
+The code in the main code repo should be forked into the developer's own account on the repository service.  This is usually carried out by the admin interface.  This provides a complete copy of all the project code and all the project history and branches etc for the developer to work from.
+
+From this fork the developer will clone the code down to the VM on their workstation.  The developer will then add a 'remote' connection from their local copy to the original codebase.  This is so that they can pull down the latest master/default branch to their local copy so they can carry out rebasing.
+
 === Set up developer branch ===
 
 <img src="https://docs.google.com/drawings/d/11yZwhT2c-a28p9B-TP-H2Fal18Iv4rPFRFz45WqYrzc/pub?w=960&amp;h=720">
+
+Before carrying out any work developers will load a fresh copy of the database and create a development branch.  After an initial push up to the fork the database will then be set up for development work - this should carry out any updates needed by work which has been carried out by other developers.
 
 === Working on dev branch ===
 
 <img src="https://docs.google.com/drawings/d/1pI4xjKmI4JGg0f-rLSum4hX249MucOKTnleutXviZLE/pub?w=960&amp;h=720">
 
+This is a sort of circular process of code changes and testing against the live database.
+
+After making sure the code is current the developer should reload the a live database copy and run local setup.  Then work on the code is carried out and local commits made as required.  The work should be tested regularly by reloading the database and running the local setup script.  This script should carry out any database updates which have been coded by the developer.  The developer can then carry out tests to check if the new functionality is working as expected and that no other functionality has been broken.
+
+With Drupal it is usually the case that developers put their database changes into a feature module.  If not all database changes are implemented after reverting the features then other database changes will need to be carried out again via the admin interface and added to a feature.
+
 === Rebasing developer branch ===
 
 <img src="https://docs.google.com/drawings/d/1s12mE6UfW3QyclenNc24hEam66Oi0Y5o9tBO84KNlfs/pub?w=960&amp;h=720">
+
+It may be the case that a developer
+
 
 === Create test build ===
 
