@@ -44,7 +44,7 @@ There are two main parts to development; setup and ongoing development work.  Th
 
 Deployment should be relatively straightforward.  Once test builds have been checked then the new code is merged into live code via a 'pull' request and a build process is triggered to push the changes into the live website.
 
-== Set up ==
+== Setting up the framework ==
 
 We are going to work our way through the processes in the order in which they should probably be set up.  A different sequence may be used and various parts may be set up already.
 
@@ -202,7 +202,7 @@ test1.acquialucid1      192.168.33.10
  
 NB - NB - NB    apt-get install drush
 
-Ap installs a (too) old version of drush - instead use commnds to at least get drush 5 installed
+Apt installs a (too) old version of drush - instead use the following commands to at least get drush 5 installed
 
 
     root@server1:~# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
@@ -218,7 +218,6 @@ $ ssh-keygen
 Choose DSA as this is slightly more seure than RSA.  No passphrase so that the commands can be scripted.
 
 Then upload the public key to Github.
-
 
 ### Development scripts
 
@@ -257,13 +256,31 @@ Create new sites/default/local.settings.php with only the DB settings in it.
 
 === Build services for deployment ===
 
-== Processes ==
+== Web application development processes ==
+
+These processes will start from the very beginning of how to develop a new web application.
 
 === Set up live site ===
 
+A live copy of the site should be set up in the location where the web application will be running when it is live.  For a new project this would normally be a vanilla copy of the web application framework which is being used.  Building from a vanilla copy is preferable as this should then lead to a complete change log leading from a vanilla site to the full build.
+  
+This new site should be protected by simple HTTP AUTH authentication until the site is ready to go live.
+
+Having the site running in its live location means that the content editors can be working on the content as the site is being developed.  It also means that the site environment will be fully tested and bedded in during the site build.
+
+When the site is ready to go live then all this needed is for the AUTH authentication to be removed; effectively the new site will be 'turned on' and will not need to be deployed from a dev/stage server to a live server last minute.
+
+It also means that further development of the site can be carried out seamlessly after the site has gone live in exactly the same way as during the site build.  This makes it very much faster to carry out tweaks and changes which may be required post launch.
+
 === Set up DB dumps ===
 
+Dumps of the live database should be made available for developers.  These should be placed in a location where the developer workstations can pull them down via command lines in scripts.  It may be that a location on the live server can be made available via SSH - or it may be that the dump files are copied from the live server to a backup server and the developers can pull the dump down from there.
+
+Obviously, to maintain security and accountability the backups should only be accessible via a restricted account such as one which has read-only access only.
+
 === Set up repo with existing files ===
+
+
 
 === Initial fork and clone ===
 
