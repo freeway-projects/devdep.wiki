@@ -35,7 +35,7 @@ We can break the framework into two main parts; development and deployment.
 
 === Development ===
 
-https://raw.githubusercontent.com/borkweb/bootstrap-mediawiki/master/images/bootstrap-mediawiki-screenshot.png
+[[Image:https://raw.githubusercontent.com/borkweb/bootstrap-mediawiki/master/images/bootstrap-mediawiki-screenshot.png|50px|link=MediaWiki]]
 
 <img src="https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720" />
 
@@ -63,6 +63,9 @@ The live server means where the web application will be deployed to - and is the
 For a good starting point there is a document which describes the initial setup and hardening of a Linux server here:
 
 https://github.com/freewayprojects/linux-server-initial-setup-guide
+
+
+
 
 Set up of a of the AMP part of the LAMP stack is described in a section of this document here:
 
