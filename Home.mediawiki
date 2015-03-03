@@ -358,7 +358,14 @@ This is a very important part of the development process and stakeholders can re
 
 == Deployment processes ==
 
-Follow points in the deployment workflow.
-
 <img src="https://docs.google.com/drawings/d/1T_M633W0tE06bcuB1LsS3eH14eaeEcBBffnV3-7pdVM/pub?w=960&amp;h=720">
 
+Once the developer has completed work on a branch and the work has been signed off by the stakeholders the branch is ready to be deployed.
+
+The idea behind deployment is that is should be as seamless and smooth as possible to enable for regular/continuous deployment - even several times per day should be easily possible.
+
+Once the developer has made the final push to the development branch on the developer's fork the developer then creates a pull request back to the main code repo.  A senior (or just a different developer) will then run a merge into the master/default branch.  If this merge fails then a dialog is started with the developer to make changes to the development branch to fix the merge conflicts.  This would probably involve carrying out a rebase.
+
+When a successful merge is carried out then the build service will carry out a merge into the live code and run a build on the live website.  The build should carry out any database changes which have been put into code by the developer.  It may be that the developer carrying out the merge may want to advise content editors that a deployment is about to be carried out and to save any work they might be working on.
+
+Once the merge to live has been completed some further tests and checks can be carried out to ensure the required changes/enhancements are in place.
