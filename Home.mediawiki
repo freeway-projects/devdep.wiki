@@ -35,6 +35,8 @@ We can break the framework into two main parts; development and deployment.
 
 === Development ===
 
+https://raw.githubusercontent.com/borkweb/bootstrap-mediawiki/master/images/bootstrap-mediawiki-screenshot.png
+
 <img src="https://docs.google.com/drawings/d/1e-bYXsE9qtk0sOts_jJxmsNMz1Mhxa_Sck-aXAY195M/pub?w=960&amp;h=720" />
 
 Once the main development framework has been built there are then two main parts to development; project setup and ongoing development work.
