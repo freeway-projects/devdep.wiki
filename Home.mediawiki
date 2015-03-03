@@ -85,7 +85,7 @@ This will carry out a general set up of the initial tools needed for developers.
 
 The developer machine will need to be able to run a web application locally.  The code will be edited locally and managed using a VCS such as Git.  Fresh copies of the live database should be loaded regularly and code changes will be pushed up to a shared repository.
 
-===== Vagrant =====
+**Vagrant**
 
 Vagrant can be used to make the process of managing the local *AMP stack much easier. 
 
