@@ -138,7 +138,7 @@ Next are the tasks which need to be carried out on the VM. Later they can be aut
     # tasksel install lamp-server
     # a2enmod rewrite
     # apt-get install php5-intl php5-curl php5-gd php5-mcrypt php5-cli
-    # apt-get install php5-xdebug</pre>
+    # apt-get install php5-xdebug
     # apache2ctl restart
 
 And carry out some basic set up by editing the file:
