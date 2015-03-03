@@ -344,12 +344,17 @@ With Drupal it is usually the case that developers put their database changes in
 
 <img src="https://docs.google.com/drawings/d/1s12mE6UfW3QyclenNc24hEam66Oi0Y5o9tBO84KNlfs/pub?w=960&amp;h=720">
 
-It may be the case that a developer
+It may be the case that other developers carry out changes and these are merged into the master/default branch.  This may make it difficult for another developer's changes to be merged into master/default when trying to deploy.
 
+In this case it is a good idea for the developer to 'rebase' their code changes.  This means that they pull down the latest copy of the default/master code, reset their branch to this copy and then re-apply their code commits.  When re-applying the commits any code merge issues would show up and the developer can fix these merge conflicts.  This means that when it comes to deploying the developer's new branch the chance of merge conflicts is removed and testing and deployment should run smoothly.
 
 === Create test build ===
 
 <img src="https://docs.google.com/drawings/d/19IYQchEvRFXMqVnFqYpsPI6hC6bUf4oLlFEHUnL6ZDc/pub?w=960&amp;h=720">
+
+When the developer is ready to have the new branch of work reviewed the branch can be pushed up to the developer's fork.  This should trigger a test and QA build by using one of the continuous integration (CI) services.  This will carry out all current tests on the project and will provide a QA copy of the site for stakeholders.
+
+This is a very important part of the development process and stakeholders can request changes and corrections before the code is merged into the master/default code.
 
 == Deployment processes ==
 
