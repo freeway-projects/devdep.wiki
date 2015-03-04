@@ -339,9 +339,11 @@ Before carrying out any work developers will load a fresh copy of the database a
 
 ==== Command line commands ====
 
+    $ ~/bin/load_live_database
     $ git pull upstream master
     $ git checkout -b newbranch1
     $ git push origin newbranch1
+    $ ~/bin/local_setup
 
 === Working on dev branch ===
 
@@ -353,6 +355,17 @@ After making sure the code is current the developer should reload the a live dat
 
 With Drupal it is usually the case that developers put their database changes into a feature module.  If not all database changes are implemented after reverting the features then other database changes will need to be carried out again via the admin interface and added to a feature.
 
+==== Command line commands ====
+
+    $ git pull origin branch1
+    $ ~/bin/load_live_database
+    $ ~/bin/local_setup
+
+... Work on code and features ...
+
+    $ ~/bin/load_live_database
+    $ ~/bin/local_setup
+
 === Rebasing developer branch ===
 
 <img src="https://docs.google.com/drawings/d/1s12mE6UfW3QyclenNc24hEam66Oi0Y5o9tBO84KNlfs/pub?w=960&amp;h=720">
@@ -361,6 +374,22 @@ It may be the case that other developers carry out changes and these are merged 
 
 In this case it is a good idea for the developer to 'rebase' their code changes.  This means that they pull down the latest copy of the default/master code, reset their branch to this copy and then re-apply their code commits.  When re-applying the commits any code merge issues would show up and the developer can fix these merge conflicts.  This means that when it comes to deploying the developer's new branch the chance of merge conflicts is removed and testing and deployment should run smoothly.
 
+==== Command line commands ====
+
+    $ git pull upstream master
+    $ git checkout branch1
+    $ git rebase master
+
+... If there are conflicts then fix merge conflicts and...
+
+    $ git add <fixed files>
+    $ git commit <fixed files>
+    $ git rebase --continue
+
+... If there are serious issues and a fresh start is needed then the rebase task can be cancelled with:
+
+    $ git rebase --abort
+
 === Create test build ===
 
 <img src="https://docs.google.com/drawings/d/19IYQchEvRFXMqVnFqYpsPI6hC6bUf4oLlFEHUnL6ZDc/pub?w=960&amp;h=720">
@@ -368,6 +397,20 @@ In this case it is a good idea for the developer to 'rebase' their code changes.
 When the developer is ready to have the new branch of work reviewed the branch can be pushed up to the developer's fork.  This should trigger a test and QA build by using one of the continuous integration (CI) services.  This will carry out all current tests on the project and will provide a QA copy of the site for stakeholders.
 
 This is a very important part of the development process and stakeholders can request changes and corrections before the code is merged into the master/default code.
+
+==== Command line commands ====
+
+    $ git commit -m "Message"
+    $ git push origin branch1
+
+... If the push will not fast forward then ...
+
+    $ git pull origin branch1
+
+... Fix merge conflicts ...
+... Add and commit fixed files ...
+
+    $ git push origin branch1
 
 == Deployment processes ==
 
