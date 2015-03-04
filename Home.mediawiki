@@ -147,9 +147,15 @@ or
 
 and adding:
 
-Todo - needs checking and correcting.
+    zend_extension=/usr/lib/php5/20090626+lfs/xdebug.so
 
     xdebug.default_enable=1
+    xdebug.remote_enable=1
+    xdebug.remote_handler=dbgp
+    xdebug.remote_host=192.168.33.1
+    xdebug.remote_port=9000
+    xdebug.remote_autostart=0
+    xdebug.remote_log=/tmp/php5-xdebug.log
 
 Increase the memory used by MySql - use my-huge.cnf or similar.
 
