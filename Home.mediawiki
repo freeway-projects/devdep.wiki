@@ -319,11 +319,29 @@ The code in the main code repo should be forked into the developer's own account
 
 From this fork the developer will clone the code down to the VM on their workstation.  The developer will then add a 'remote' connection from their local copy to the original codebase.  This is so that they can pull down the latest master/default branch to their local copy so they can carry out rebasing.
 
+==== Git commands ====
+
+Git fork is usually carried out via the repo service interface.
+
+Clone is carried out with:
+
+    $ git clone git@github.com:company1/project1.git
+
+And setting up the upstream connection:
+
+    $ git remote add upstream git://github.com/company1/project1.git
+
 === Set up developer branch ===
 
 <img src="https://docs.google.com/drawings/d/11yZwhT2c-a28p9B-TP-H2Fal18Iv4rPFRFz45WqYrzc/pub?w=960&amp;h=720">
 
 Before carrying out any work developers will load a fresh copy of the database and create a development branch.  After an initial push up to the fork the database will then be set up for development work - this should carry out any updates needed by work which has been carried out by other developers.
+
+==== Command line commands ====
+
+    $ git pull upstream master
+    $ git checkout -b newbranch1
+    $ git push origin newbranch1
 
 === Working on dev branch ===
 
