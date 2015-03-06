@@ -388,8 +388,8 @@ In this case it is a good idea for the developer to 'rebase' their code changes.
 
 ... If there are conflicts then fix merge conflicts and...
 
-    $ git add <fixed files>
-    $ git commit <fixed files>
+    $ git add [fixed files]
+    $ git commit [fixed files]
     $ git rebase --continue
 
 ... If there are serious issues and a fresh start is needed then the rebase task can be cancelled with:
