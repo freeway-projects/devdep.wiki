@@ -156,7 +156,12 @@ Then initialise the VM and start it with:
     $ vagrant init
     $ vagrant up
 
+===== VM set up =====
+
 Next are the tasks which need to be carried out on the VM. Later they can be automated by either an install script or creating a new box file with the packages already set up.  (It may also be possible to use the online tool https://puphpet.com/ to help).
+
+====== LAMP services ======
+Install packaged with:
 
     # apt-get update 
     # apt-get dist-upgrade
@@ -197,6 +202,7 @@ If using my-huge the line:
 
 needs to be added to the file in the mysqld section - as it is in the original my.cnf.
 
+====== Vhosts setup ======
 Set up the vhosts as necessary.
 
 The vhost file to use as a template for Drupal sites is:
@@ -237,10 +243,12 @@ On the work stations the hosts file will need to be set up like:
     vmhostname1               192.168.33.10
     project1.vmhostname1      192.168.33.10
 
+====== Basic dev tools ======
 And some basic dev tools should be installed with:
 
     apt-get install mc git-core emacs
 
+====== Drush install ======
 Please note - Installing Drush with 
 
     # apt-get install drush
@@ -252,6 +260,7 @@ installs a (too) old version of drush - instead use the following commands to at
     root@server1:~# drush
     root@server1:~# drush dl drush --destination=/usr/local/share
 
+====== Generate keys ======
 To work with Github etc we need to generate keys and upload them.  Make sure you are the user 'vagrant'.
 
     $ ssh-keygen
@@ -260,13 +269,13 @@ Choose DSA as this is slightly more seure than RSA.  Do not set a passphrase so 
 
 Then upload the public key to Github.
 
-=== Development scripts ===
+====== Development scripts ======
 
 Scripts should be available on the Vagrant VM to enable development.  There are two main scripts used by devdep - one to set up a new project on the developer VM and another to download and load a new copy of the live database.
 
-==== Set up project script ====
+It is hoped that a third main script could be added to enable a QA build of a project to be made.  This script may not be necessary as it may not be possible to get a local VM running on a developer's workstation to be available to stakeholders on the LAN or wider internet.  Also, it may be that a build service such as Circle CI, Travis etc may be able to provide quick builds which would be sufficient and cost-effective.
 
-One script should pull down code, load DB, set up vhost, change settings.
+The project set up script should pull down code, load DB, set up vhost, change settings.
 
 Download code from repo.
 
@@ -277,10 +286,9 @@ Create DB and user.
     mysqladmin -u root -p create surreyacuksite
     mysql -u root -p --execute="GRANT ALL ON project1.* TO 'project1'@'localhost' IDENTIFIED BY 'password';" project1
 
-
 Download DB and load it into the DB.
 
-Create new sites/default/local.settings.php with only the DB settings in it.
+Then create new sites/default/local.settings.php with only the DB settings in it.
 
     <?php
 
@@ -293,9 +301,9 @@ Create new sites/default/local.settings.php with only the DB settings in it.
     'collation' => 'utf8_general_ci',
     );
 
-==== Reload database script ====
+The script should then build the vhost as necessary.
 
-This script will automate the process of downloading the latest copy of the live database and loading it into the developer's VM's project database.  It will then run commands to carry out configuring the database to be used for development by turning off caching, enabling development modules etc.  Finally it will run any database updates which have been put into code by the developer.  In Drupal this is carried out using a module .install file, calling the hook_update_N() function and reverting any features as required.
+The script to reload the database will automate the process of downloading the latest copy of the live database and loading it into the developer's VM's project database.  It will then run commands to carry out configuring the database to be used for development by turning off caching, enabling development modules etc.  Finally it will run any database updates which have been put into code by the developer.  In Drupal this is carried out using a module .install file, calling the hook_update_N() function and reverting any features as required.
 
 === Build services for testing and QA ===
 
