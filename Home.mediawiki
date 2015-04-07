@@ -122,10 +122,31 @@ as this will be a folder where shared folders will be stored.  Chmod 777 this di
 
 NB - It should be possible to configure the new VM with a Vagrantfile which can be stored in a repository.
 
+Then - in the Vagrantfile configuration file uncomment the line which sets up the shared folders:
+
+    config.vm.synced_folder "../data", "/vagrant_data"
+
+When this is configured the /vagrant_data directory will be created on the VM if necessary.
+
+NB - the sharing of the root directory (containing the Vagrantfile) with /vagrant on the VM is carried out automatically unless it is disabled.  
+
+Next uncomment:
+
+     config.vm.network "private_network", ip: "192.168.33.10"
+
+and this will set up the basic NAT based networking.
+
+If a desktop environment is to be used on the VM then the section containing 
+
+    vb.gui = true
+
+needs to be uncommented.  This section can also be used to increase the memory used by the VM as well.
+
 Then initialise the VM and start it with:
 
     $ vagrant init
     $ vagrant up
+
 
 Next are the tasks which need to be carried out on the VM. Later they can be automated by either an install script or creating a new box file with the packages already set up.  (It may also be possible to use the online tool https://puphpet.com/ to help).
 
@@ -172,13 +193,13 @@ The vhost file to use as a template for Drupal sites is:
 ```
     <VirtualHost *:80>
 
-    ServerName surreyacuksite.acquialucid1
+    ServerName project1.vm1
     ##    ServerAlias *.vhostname.serverfqdn
-    ServerAdmin m06512@surrey.ac.uk
+    ServerAdmin admin@example.com
     
-    DocumentRoot /vagrant_data/surreyacuksite/docroot
+    DocumentRoot /vagrant_data/project1/public_html
     
-    <Directory /vagrant_data/surreyacuksite/docroot>
+    <Directory /vagrant_data/project1/public_html>
         AllowOverride all
         Order allow,deny
         Allow from all
@@ -190,20 +211,20 @@ The vhost file to use as a template for Drupal sites is:
 
     # Make all scripts run as the specified user if Apache ITK is being used.
     <IfModule mpm_itk_module>
-	AssignUserId username username
+	AssignUserId vagrant vagrant
     </IfModule>
 
     # Limit PHP scripts to accessing only certain direectories.
     # NB - This can be worked around with shell_exec etc but is a level of protection.
-    # php_admin_value open_basedir /vagrant_data/surreycuksite/docroot/:/usr/share/php/:/tmp
+    # php_admin_value open_basedir /vagrant_data/project1/public_html/:/usr/share/php/:/tmp
 
     </VirtualHost>
 ```
 
 On the work stations the hosts file will need to be set up like:
 
-    vmname               192.168.33.10
-    project1.vmname      192.168.33.10
+    vm1               192.168.33.10
+    project1.vm1      192.168.33.10
 
 And some basic dev tools should be installed with:
 
