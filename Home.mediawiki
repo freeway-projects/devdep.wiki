@@ -106,9 +106,16 @@ For Ubuntu it is necessary to install a plugin to make sure the guest additions 
 
 Install the plugin as the normal user on the PC - not as root - as it is the user account which will be using the plugin.
 
-Boxes are added with:
+Guest additions were then installed by following http://www.virtualbox.org/manual/ch04.html#idp96641072
+
+Next, vagrant boxes are added with:
 
     $ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box
+
+or:
+
+    $ vagrant box add lucid32 janihur/ubuntu-1404-desktop
+
 
 Set the VM’s up in structure like 
 
@@ -118,7 +125,7 @@ and create a folder called
 
     ~/projects……/vagrant_machines/newmachine1/data
 
-as this will be a folder where shared folders will be stored.  Chmod 777 this directory.
+as this will be a folder where shared folders will be stored.  Under Ubuntu chmod 777 this directory ont the host.
 
 NB - It should be possible to configure the new VM with a Vagrantfile which can be stored in a repository.
 
