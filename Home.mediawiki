@@ -177,6 +177,9 @@ and adding:
     xdebug.remote_port=9000
     xdebug.remote_autostart=0
     xdebug.remote_log=/tmp/php5-xdebug.log
+    output_buffering=off
+
+NB - Setting the output_buffering value to 'off' means that the PHP Debugger Console will work correctly.  And setting it in this file means that the output buffering is only off when a site is being debugged.
 
 Increase the memory used by MySql - use my-huge.cnf or similar.
 
