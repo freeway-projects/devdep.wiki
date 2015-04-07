@@ -305,6 +305,10 @@ The script should then build the vhost as necessary.
 
 The script to reload the database will automate the process of downloading the latest copy of the live database and loading it into the developer's VM's project database.  It will then run commands to carry out configuring the database to be used for development by turning off caching, enabling development modules etc.  Finally it will run any database updates which have been put into code by the developer.  In Drupal this is carried out using a module .install file, calling the hook_update_N() function and reverting any features as required.
 
+====== Desktop environment ======
+
+It may be an idea to install a lightweight desktop environment on this LAMP server.  This may mean that the developer can work mostly on the LAMP server - and various graphical tools would be available - and it is then possible for the developer to work directly on the code in the web applications.  It is recommended that if an IDE such as Netbeans is to be used then this would probably be better run on the host machine - and if using Xdebug the IDE on the host machine would be able to interact with the web application.
+
 === Build services for testing and QA ===
 
 When a developer pushes a development branch up to the developer's fork of the codebase this should trigger a test and QA build of the application.  This will mean that all tests which are part of the application will run and a report of the results generated.  It will also create a build of the application which will be available for QA purposes.  
