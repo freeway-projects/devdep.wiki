@@ -149,11 +149,12 @@ If a desktop environment is to be used on the VM then the section containing
 
 needs to be uncommented.  This section can also be used to increase the memory used by the VM as well.
 
+At this point it is best to set the hostname - this is so then VM's can be set up based on the same box file image - but can be accessed separately via the hostname.
+
 Then initialise the VM and start it with:
 
     $ vagrant init
     $ vagrant up
-
 
 Next are the tasks which need to be carried out on the VM. Later they can be automated by either an install script or creating a new box file with the packages already set up.  (It may also be possible to use the online tool https://puphpet.com/ to help).
 
@@ -203,7 +204,7 @@ The vhost file to use as a template for Drupal sites is:
 ```
     <VirtualHost *:80>
 
-    ServerName project1.vm1
+    ServerName project1.vmhostname1
     ##    ServerAlias *.vhostname.serverfqdn
     ServerAdmin admin@example.com
     
@@ -233,8 +234,8 @@ The vhost file to use as a template for Drupal sites is:
 
 On the work stations the hosts file will need to be set up like:
 
-    vm1               192.168.33.10
-    project1.vm1      192.168.33.10
+    vmhostname1               192.168.33.10
+    project1.vmhostname1      192.168.33.10
 
 And some basic dev tools should be installed with:
 
